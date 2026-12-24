@@ -1,0 +1,42 @@
+name: Algo não funcionou
+description: Conte o que aconteceu. Não precisa entender de programação.
+labels: [defeito]
+body:
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu?
+      description: O que você fez, o que esperava e o que apareceu. Um print ajuda muito. Cubra nomes e dados pessoais, e não envie gravações.
+    validations:
+      required: true
+  - type: dropdown
+    id: parte
+    attributes:
+      label: Em que parte?
+      options: [Instalação, Ditado, Reunião, Dicionário, Calibração de voz, Correção de texto, Outra]
+    validations:
+      required: true
+  - type: dropdown
+    id: motor
+    attributes:
+      label: Como o app transcreve?
+      description: Aparece em Configurações, na opção Como transcrever.
+      options: [Placa NVIDIA, Processador, Não sei]
+    validations:
+      required: true
+  - type: input
+    id: programa
+    attributes:
+      label: Em qual programa você estava ditando?
+      description: Por exemplo, Word, WhatsApp ou o navegador.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão
+      description: Está no nome da versão que você baixou ou no topo do arquivo CHANGELOG.md.
+  - type: textarea
+    id: registro
+    attributes:
+      label: A instalação falhou?
+      description: Cole o fim do arquivo instalacao.log. O instalador mostra onde ele está. Apague o nome do seu usuário, se aparecer.
+      render: text

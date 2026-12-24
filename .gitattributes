@@ -1,0 +1,10 @@
+* text=auto
+# O Windows só lê direito estes três com fim de linha do Windows.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+# Ficam fora do ZIP de quem baixa: só servem a quem programa.
+.github/ export-ignore
+tests/ export-ignore
+tools/ export-ignore

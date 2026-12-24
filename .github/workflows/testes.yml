@@ -1,0 +1,46 @@
+name: Testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regras:
+    # Sem microfone, placa de vídeo ou tela: cada um tem um substituto nos testes.
+    name: Regras com Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      QT_QPA_PLATFORM: offscreen
+      VOZ_LOCAL_HOME: ${{ github.workspace }}\dados
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r instalador/requirements.txt
+      - run: python -m pip install -r tests/requirements.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m unittest discover -s tests
+  instalar:
+    # O caminho de quem só quer usar: instalar do zero, abrir, sair e desinstalar.
+    name: Instalar e abrir
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: .\INSTALAR.cmd --sim --sem-abrir --processador
+        shell: cmd
+      - run: python tests/instalado.py --apagar-tudo
+        env:
+          PYTHONUTF8: "1"
+      - if: failure()
+        run: Get-Content "$env:LOCALAPPDATA\Voz Local\instalacao.log" -Tail 60

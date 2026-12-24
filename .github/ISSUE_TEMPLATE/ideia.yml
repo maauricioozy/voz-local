@@ -1,0 +1,15 @@
+name: Tenho uma ideia
+description: Sugira uma melhoria.
+labels: [ideia]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está difícil hoje?
+      description: Conte a situação. A melhor solução às vezes é outra.
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Como você imagina que ficaria melhor?

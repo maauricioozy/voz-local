@@ -1,0 +1,14 @@
+# Só regras de estilo. A instalação é pelo INSTALAR.cmd ou pelos arquivos requirements.
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.format]
+quote-style = "single"
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false

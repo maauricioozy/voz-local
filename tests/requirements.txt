@@ -1,0 +1,3 @@
+# Só para testar e para gerar as fotos. O app não usa.
+pillow==13.0.0
+ruff==0.17.8

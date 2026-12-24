@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+# Dados do app quando ele roda a partir desta pasta
+dados/
+modelos/
+*.log
+*.parte

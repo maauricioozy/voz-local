@@ -1,0 +1,4 @@
+# Só para placa NVIDIA: a biblioteca que faz as contas na placa. Daqui sai o requirements-gpu.txt:
+#   uv pip compile --universal --python-version 3.11 --generate-hashes requirements-gpu.in -o requirements-gpu.txt
+-r requirements.in
+nvidia-cublas-cu12==12.9.2.10
