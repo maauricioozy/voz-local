@@ -28,7 +28,8 @@ class ComPasta(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.raiz = Path(temp.name)
+        # O programa resolve o caminho, e a pasta temporária pode vir com o nome curto do Windows (RUNNER~1).
+        self.raiz = Path(temp.name).resolve()
         for alvo in (
             patch.dict(
                 os.environ,
